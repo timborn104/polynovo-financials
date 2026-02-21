@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polynovo Ltd (ASX: PNV) - Financial Overview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+            color: #1a1a2e;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .company-info h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+        
+        .ticker {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+        
+        .price-section {
+            text-align: right;
+        }
+        
+        .current-price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+        
+        .price-change {
+            font-size: 1.125rem;
+            font-weight: 600;
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            display: inline-block;
+        }
+        
+        .price-change.negative {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+        
+        .price-change.positive {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+        
+        .price-date {
+            color: #6b7280;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+        
+        .description {
+            color: #4b5563;
+            line-height: 1.6;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        
+        .metric {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 1.25rem;
+            text-align: center;
+        }
+        
+        .metric-label {
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-bottom: 0.5rem;
+        }
+        
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+        
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+        
+        .financials-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .financials-table th,
+        .financials-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .financials-table th {
+            color: #6b7280;
+            font-weight: 500;
+            font-size: 0.875rem;
+        }
+        
+        .financials-table td {
+            font-weight: 600;
+        }
+        
+        .change-positive {
+            color: #16a34a;
+        }
+        
+        .change-negative {
+            color: #dc2626;
+        }
+        
+        .change-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.875rem;
+        }
+        
+        .change-badge.positive {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+        
+        .change-badge.negative {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+        
+        .news-list {
+            list-style: none;
+        }
+        
+        .news-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .news-item:last-child {
+            border-bottom: none;
+        }
+        
+        .news-source {
+            font-size: 0.75rem;
+            color: #6b7280;
+            margin-bottom: 0.25rem;
+        }
+        
+        .news-title {
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+        
+        .company-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+        }
+        
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .detail-icon {
+            width: 40px;
+            height: 40px;
+            background: #f3f4f6;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+        
+        .detail-content {
+            flex: 1;
+        }
+        
+        .detail-label {
+            font-size: 0.75rem;
+            color: #6b7280;
+        }
+        
+        .detail-value {
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+        
+        .footer {
+            text-align: center;
+            color: rgba(255,255,255,0.8);
+            font-size: 0.875rem;
+            margin-top: 1rem;
+        }
+        
+        .footer a {
+            color: white;
+        }
+        
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem;
+            }
+            
+            .header {
+                flex-direction: column;
+            }
+            
+            .price-section {
+                text-align: left;
+            }
+            
+            .current-price {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Card -->
+        <div class="card">
+            <div class="header">
+                <div class="company-info">
+                    <h1>Polynovo Ltd</h1>
+                    <span class="ticker">ASX: PNV</span>
+                </div>
+                <div class="price-section">
+                    <div class="current-price">A$0.92</div>
+                    <span class="price-change negative">▼ 8.46% (-$0.085)</span>
+                    <div class="price-date">Feb 20, 2026 • ASX</div>
+                </div>
+            </div>
+            <p class="description">
+                Polynovo Ltd is a medical device company specializing in biodegradable polymer technology. 
+                The company's flagship product, <strong>NovoSorb BTM</strong> (Biodegradable Temporizing Matrix), 
+                is used for wound healing and skin regeneration in burn victims and trauma patients. 
+                Founded in 1998 and headquartered in Melbourne, Australia.
+            </p>
+        </div>
+        
+        <!-- Key Metrics -->
+        <div class="card">
+            <h2 class="section-title">Key Metrics</h2>
+            <div class="metrics-grid">
+                <div class="metric">
+                    <div class="metric-label">Market Cap</div>
+                    <div class="metric-value">A$639M</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">P/E Ratio</div>
+                    <div class="metric-value">48.22</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">52-Week Range</div>
+                    <div class="metric-value">$0.90 - $2.07</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Avg. Volume</div>
+                    <div class="metric-value">2.62M</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quarterly Financials -->
+        <div class="card">
+            <h2 class="section-title">Latest Quarterly Results (Q4 FY2025)</h2>
+            <table class="financials-table">
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Value (AUD)</th>
+                        <th>Y/Y Change</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Revenue</td>
+                        <td>$34.58M</td>
+                        <td><span class="change-badge positive">▲ 23.41%</span></td>
+                    </tr>
+                    <tr>
+                        <td>Operating Expense</td>
+                        <td>$29.76M</td>
+                        <td><span class="change-badge negative">▲ 30.85%</span></td>
+                    </tr>
+                    <tr>
+                        <td>Net Income</td>
+                        <td>$4.94M</td>
+                        <td><span class="change-badge positive">▲ 284.73%</span></td>
+                    </tr>
+                    <tr>
+                        <td>Net Profit Margin</td>
+                        <td>14.28%</td>
+                        <td><span class="change-badge positive">▲ 211.79%</span></td>
+                    </tr>
+                    <tr>
+                        <td>EBITDA</td>
+                        <td>$1.38M</td>
+                        <td><span class="change-badge positive">▲ 92.32%</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Recent News -->
+        <div class="card">
+            <h2 class="section-title">Recent News</h2>
+            <ul class="news-list">
+                <li class="news-item">
+                    <div class="news-source">The Motley Fool Australia • Feb 20, 2026</div>
+                    <div class="news-title">PolyNovo shares rise after first-half sales climb 26%</div>
+                </li>
+                <li class="news-item">
+                    <div class="news-source">Investing.com • Feb 20, 2026</div>
+                    <div class="news-title">Earnings call transcript: Polynovo sees robust growth in H1 FY2026</div>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- Company Details -->
+        <div class="card">
+            <h2 class="section-title">Company Details</h2>
+            <div class="company-details">
+                <div class="detail-item">
+                    <div class="detail-icon">📅</div>
+                    <div class="detail-content">
+                        <div class="detail-label">Founded</div>
+                        <div class="detail-value">1998</div>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-icon">📍</div>
+                    <div class="detail-content">
+                        <div class="detail-label">Headquarters</div>
+                        <div class="detail-value">Melbourne, Australia</div>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-icon">👥</div>
+                    <div class="detail-content">
+                        <div class="detail-label">Employees</div>
+                        <div class="detail-value">301</div>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-icon">🌐</div>
+                    <div class="detail-content">
+                        <div class="detail-label">Website</div>
+                        <div class="detail-value"><a href="https://polynovo.com" target="_blank">polynovo.com</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            Data sourced from Google Finance • Last updated: Feb 21, 2026<br>
+            Built by <a href="https://github.com/timborn104">@timborn104</a>
+        </div>
+    </div>
+</body>
+</html>
